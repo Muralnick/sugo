@@ -14,7 +14,7 @@
 # --- build stage ----------------------------------------------------------------
 FROM ghcr.io/astral-sh/uv:0.13.0@sha256:cdc6093146eb3ff6a40107b38f008b789e050e77ad87865e381d9917da55a168 AS uv
 
-FROM python:3.12.15-slim-trixie@sha256:a0f57064cbdcd6285fa45f51237ab0b35ea8ebaed06a1f5973e89e19dfb86704 AS build
+FROM python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
 
 COPY --from=uv /uv /usr/local/bin/uv
 
@@ -38,7 +38,7 @@ COPY src ./src
 RUN uv sync --locked --no-dev --no-editable --offline
 
 # --- final stage ----------------------------------------------------------------
-FROM python:3.12.15-slim-trixie@sha256:a0f57064cbdcd6285fa45f51237ab0b35ea8ebaed06a1f5973e89e19dfb86704
+FROM python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 
 LABEL org.opencontainers.image.title="Sugo" \
       org.opencontainers.image.description="Local, offline conversion of PDFs, Office files and screenshots into compact Markdown, as an MCP server." \
